@@ -16,8 +16,11 @@ public class DemoDeployApplication implements CommandLineRunner {
         SpringApplication.run(DemoDeployApplication.class, args);
     }
 
+    @Autowired
+    private TelegramSender telegramSender;
+
     @Override
     public void run(String... args) throws Exception {
-
+        telegramSender.sendMessage(args);
     }
 }
