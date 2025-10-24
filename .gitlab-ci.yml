@@ -1,5 +1,6 @@
 #Этапы(pipelines) твоей сборки
 stages:
+  - dummy #Для запуска пайплайна в мр
   - deploy
   - send
 
@@ -8,6 +9,15 @@ cache:
     - .m2/repository
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+dummy:
+  stage: dummy
+  tags:
+    - DIND
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  script:
+    echo "Dummy job for MR"
 
 deploy:
   stage: deploy
