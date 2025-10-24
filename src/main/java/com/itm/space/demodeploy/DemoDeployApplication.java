@@ -9,6 +9,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.util.Arrays;
+
 @SpringBootApplication
 public class DemoDeployApplication implements CommandLineRunner {
 
@@ -21,6 +23,9 @@ public class DemoDeployApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+        if (args.length == 0) {
+            return;
+        }
         telegramSender.sendMessage(args);
     }
 }
