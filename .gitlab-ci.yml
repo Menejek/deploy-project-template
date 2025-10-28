@@ -44,6 +44,6 @@ send:
     paths:
       - "**/target"
   script:
-    - mvn spring-boot:run -Dspring-boot.run.arguments="$CI_PROJECT_NAME $CI_COMMIT_TAG $CI_COMMIT_AUTHOR"
+    - mvn spring-boot:run
   only:
     - tags

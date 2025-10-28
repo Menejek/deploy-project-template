@@ -2,6 +2,7 @@ package com.itm.space.demodeploy;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.itm.space.demodeploy.http.TelegramSender;
+import com.itm.space.demodeploy.service.MessageSenderService;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -19,13 +20,10 @@ public class DemoDeployApplication implements CommandLineRunner {
     }
 
     @Autowired
-    private TelegramSender telegramSender;
+    private MessageSenderService messageSenderService;
 
     @Override
     public void run(String... args) throws Exception {
-        if (args.length == 0) {
-            return;
-        }
-        telegramSender.sendMessage(args);
+        messageSenderService.sendMessage();
     }
 }
