@@ -23,7 +23,7 @@ public class TelegramSender {
     public void sendMessage(String message) throws JsonProcessingException {
         Map<String,String> payload = new HashMap<>();
         payload.put("chat_id", channelId);
-        payload.put("text", message);
+        payload.put("text",message);
 
         String json = new ObjectMapper().writeValueAsString(payload);
         String result = restClient.post()
@@ -32,5 +32,7 @@ public class TelegramSender {
                 .body(json)
                 .retrieve()
                 .body(String.class);
+
+        System.out.println(result);
     }
 }

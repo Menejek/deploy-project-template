@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
@@ -9,21 +8,15 @@
         <version>3.4.4</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <distributionManagement>
-        <repository>
-            <id>itm-maven</id>
-            <url>https://git.it-mentor.tech/api/v4/projects/373/packages/maven</url>
-        </repository>
-        <snapshotRepository>
-            <id>itm-maven</id>
-            <url>https://git.it-mentor.tech/api/v4/projects/373/packages/maven</url>
-        </snapshotRepository>
-    </distributionManagement>
     <groupId>com.example</groupId>
     <artifactId>demo-deploy</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>demo-deploy</name>
     <description>demo-deploy</description>
+
+    <build>
+        <finalName>${project.name}</finalName>
+    </build>
     <properties>
         <java.version>17</java.version>
     </properties>
@@ -46,7 +39,6 @@
     </dependencies>
 
     <build>
-        <finalName>${project.name}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -79,4 +71,5 @@
             </plugin>
         </plugins>
     </build>
+
 </project>
